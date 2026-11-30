@@ -1,6 +1,6 @@
 {
   "name": "ssh-nexus",
-  "version": "2.36.0",
+  "version": "2.45.0",
   "description": "Powerful SSH client: tabbed & split terminals, encrypted credential vault unlocked by PIN",
   "main": "main.js",
   "scripts": {
@@ -13,7 +13,6 @@
   "dependencies": {
     "@xterm/addon-fit": "^0.10.0",
     "@xterm/addon-search": "^0.15.0",
-    "@xterm/addon-web-links": "^0.11.0",
     "@xterm/xterm": "^5.5.0",
     "iconv-lite": "^0.7.3",
     "ssh2": "^1.15.0"

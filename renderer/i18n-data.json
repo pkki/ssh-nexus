@@ -1489,6 +1489,326 @@
     "de": "Nein",
     "pt-BR": "Não"
   },
+  "Google Search GroundingはGemini 3以降の無料Tierでは利用できません。通常のRPM/TPMとは別条件です。Google AI Studioで、このAPIキーのプロジェクトに課金が有効か確認してください。": {
+    "ja": "Google Search GroundingはGemini 3以降の無料Tierでは利用できません。通常のRPM/TPMとは別条件です。Google AI Studioで、このAPIキーのプロジェクトに課金が有効か確認してください。",
+    "en": "Google Search Grounding is unavailable on the free tier for Gemini 3 and later. This is separate from normal RPM/TPM limits. In Google AI Studio, verify that billing is enabled for the project associated with this API key.",
+    "zh-CN": "Gemini 3 及更高版本的免费层不提供 Google Search Grounding。这与通常的 RPM/TPM 限制不同。请在 Google AI Studio 中确认与此 API 密钥关联的项目已启用结算。",
+    "ko": "Gemini 3 이상에서는 무료 등급으로 Google Search Grounding을 사용할 수 없습니다. 이는 일반 RPM/TPM 제한과 별개입니다. Google AI Studio에서 이 API 키와 연결된 프로젝트에 결제가 활성화되어 있는지 확인하세요.",
+    "es": "Google Search Grounding no está disponible en el nivel gratuito de Gemini 3 y versiones posteriores. Esto es independiente de los límites normales de RPM/TPM. Comprueba en Google AI Studio que la facturación esté habilitada para el proyecto asociado a esta clave API.",
+    "fr": "Google Search Grounding n’est pas disponible dans l’offre gratuite pour Gemini 3 et versions ultérieures. Cette restriction est distincte des limites RPM/TPM habituelles. Dans Google AI Studio, vérifiez que la facturation est activée pour le projet associé à cette clé API.",
+    "de": "Google Search Grounding ist im kostenlosen Tarif für Gemini 3 und höher nicht verfügbar. Dies gilt unabhängig von den normalen RPM-/TPM-Limits. Prüfen Sie in Google AI Studio, ob die Abrechnung für das mit diesem API-Schlüssel verknüpfte Projekt aktiviert ist.",
+    "pt-BR": "O Google Search Grounding não está disponível no nível gratuito para o Gemini 3 e versões posteriores. Isso é independente dos limites normais de RPM/TPM. No Google AI Studio, verifique se o faturamento está ativado para o projeto associado a esta chave de API."
+  },
+  "GemmaはGoogle Searchツールに対応していません。AI設定でTavilyまたはBrave Searchを選択し、検索APIキーを設定してください。": {
+    "ja": "GemmaはGoogle Searchツールに対応していません。AI設定でTavilyまたはBrave Searchを選択し、検索APIキーを設定してください。",
+    "en": "Gemma does not support the Google Search tool. In AI settings, select Tavily or Brave Search and configure its API key.",
+    "zh-CN": "Gemma 不支持 Google Search 工具。请在 AI 设置中选择 Tavily 或 Brave Search，并配置搜索 API 密钥。",
+    "ko": "Gemma는 Google Search 도구를 지원하지 않습니다. AI 설정에서 Tavily 또는 Brave Search를 선택하고 검색 API 키를 설정하세요.",
+    "es": "Gemma no admite la herramienta Google Search. En los ajustes de IA, selecciona Tavily o Brave Search y configura su clave API.",
+    "fr": "Gemma ne prend pas en charge l’outil Google Search. Dans les paramètres IA, sélectionnez Tavily ou Brave Search et configurez sa clé API.",
+    "de": "Gemma unterstützt das Google-Search-Tool nicht. Wählen Sie in den KI-Einstellungen Tavily oder Brave Search und hinterlegen Sie den API-Schlüssel.",
+    "pt-BR": "O Gemma não oferece suporte à ferramenta Google Search. Nas configurações de IA, selecione Tavily ou Brave Search e configure a chave de API."
+  },
+  "Google検索枠を利用できないモデルから、検索対応の {0} へ自動切替しました": {
+    "ja": "Google検索枠を利用できないモデルから、検索対応の {0} へ自動切替しました",
+    "en": "Automatically switched from a model without an available Google Search quota to search-capable {0}.",
+    "zh-CN": "已从无法使用 Google 搜索配额的模型自动切换到支持搜索的 {0}。",
+    "ko": "Google 검색 할당량을 사용할 수 없는 모델에서 검색 지원 {0}(으)로 자동 전환했습니다.",
+    "es": "Se cambió automáticamente de un modelo sin cuota disponible de Google Search a {0}, compatible con búsqueda.",
+    "fr": "Passage automatique d’un modèle sans quota Google Search disponible à {0}, compatible avec la recherche.",
+    "de": "Automatisch von einem Modell ohne verfügbares Google-Search-Kontingent zu dem suchfähigen Modell {0} gewechselt.",
+    "pt-BR": "Mudança automática de um modelo sem cota disponível do Google Search para {0}, compatível com pesquisa."
+  },
+  "TavilyまたはBrave SearchのAPIキー": {
+    "ja": "TavilyまたはBrave SearchのAPIキー",
+    "en": "Tavily or Brave Search API key",
+    "zh-CN": "Tavily 或 Brave Search API 密钥",
+    "ko": "Tavily 또는 Brave Search API 키",
+    "es": "Clave API de Tavily o Brave Search",
+    "fr": "Clé API Tavily ou Brave Search",
+    "de": "API-Schlüssel für Tavily oder Brave Search",
+    "pt-BR": "Chave de API do Tavily ou Brave Search"
+  },
+  "Web検索クエリが空です。": {
+    "ja": "Web検索クエリが空です。",
+    "en": "The web search query is empty.",
+    "zh-CN": "Web 搜索查询为空。",
+    "ko": "웹 검색어가 비어 있습니다.",
+    "es": "La consulta de búsqueda web está vacía.",
+    "fr": "La requête de recherche Web est vide.",
+    "de": "Die Websuchanfrage ist leer.",
+    "pt-BR": "A consulta de pesquisa na Web está vazia."
+  },
+  "Web検索方式": {
+    "ja": "Web検索方式",
+    "en": "Web search method",
+    "zh-CN": "Web 搜索方式",
+    "ko": "웹 검색 방식",
+    "es": "Método de búsqueda web",
+    "fr": "Méthode de recherche Web",
+    "de": "Websuchmethode",
+    "pt-BR": "Método de pesquisa na Web"
+  },
+  "モデル内蔵検索": {
+    "ja": "モデル内蔵検索",
+    "en": "Built-in model search",
+    "zh-CN": "模型内置搜索",
+    "ko": "모델 내장 검색",
+    "es": "Búsqueda integrada del modelo",
+    "fr": "Recherche intégrée au modèle",
+    "de": "Modellinterne Suche",
+    "pt-BR": "Pesquisa integrada ao modelo"
+  },
+  "外部Web検索APIキーを設定してください。": {
+    "ja": "外部Web検索APIキーを設定してください。",
+    "en": "Configure an external web search API key.",
+    "zh-CN": "请配置外部 Web 搜索 API 密钥。",
+    "ko": "외부 웹 검색 API 키를 설정하세요.",
+    "es": "Configura una clave API de búsqueda web externa.",
+    "fr": "Configurez une clé API de recherche Web externe.",
+    "de": "Konfigurieren Sie einen API-Schlüssel für die externe Websuche.",
+    "pt-BR": "Configure uma chave de API de pesquisa externa na Web."
+  },
+  "外部Web検索で利用可能な結果を取得できませんでした。": {
+    "ja": "外部Web検索で利用可能な結果を取得できませんでした。",
+    "en": "The external web search returned no usable results.",
+    "zh-CN": "外部 Web 搜索未返回可用结果。",
+    "ko": "외부 웹 검색에서 사용 가능한 결과를 가져오지 못했습니다.",
+    "es": "La búsqueda web externa no devolvió resultados utilizables.",
+    "fr": "La recherche Web externe n’a renvoyé aucun résultat exploitable.",
+    "de": "Die externe Websuche lieferte keine verwendbaren Ergebnisse.",
+    "pt-BR": "A pesquisa externa na Web não retornou resultados utilizáveis."
+  },
+  "外部検索APIキー": {
+    "ja": "外部検索APIキー",
+    "en": "External search API key",
+    "zh-CN": "外部搜索 API 密钥",
+    "ko": "외부 검색 API 키",
+    "es": "Clave API de búsqueda externa",
+    "fr": "Clé API de recherche externe",
+    "de": "API-Schlüssel für externe Suche",
+    "pt-BR": "Chave de API de pesquisa externa"
+  },
+  "外部検索APIキーを入力してください": {
+    "ja": "外部検索APIキーを入力してください",
+    "en": "Enter the external search API key",
+    "zh-CN": "请输入外部搜索 API 密钥",
+    "ko": "외부 검색 API 키를 입력하세요",
+    "es": "Introduce la clave API de búsqueda externa",
+    "fr": "Saisissez la clé API de recherche externe",
+    "de": "Geben Sie den API-Schlüssel für die externe Suche ein",
+    "pt-BR": "Insira a chave de API de pesquisa externa"
+  },
+  "検索しない": {
+    "ja": "検索しない",
+    "en": "Do not search",
+    "zh-CN": "不搜索",
+    "ko": "검색 안 함",
+    "es": "No buscar",
+    "fr": "Ne pas rechercher",
+    "de": "Nicht suchen",
+    "pt-BR": "Não pesquisar"
+  },
+  "プロバイダー標準のWeb検索（推奨）": {
+    "ja": "プロバイダー標準のWeb検索（推奨）",
+    "en": "Provider built-in web search (recommended)",
+    "zh-CN": "提供商标准 Web 搜索（推荐）",
+    "ko": "제공자 표준 웹 검색(권장)",
+    "es": "Búsqueda web estándar del proveedor (recomendada)",
+    "fr": "Recherche Web standard du fournisseur (recommandée)",
+    "de": "Standard-Websuche des Anbieters (empfohlen)",
+    "pt-BR": "Pesquisa na Web padrão do provedor (recomendada)"
+  },
+  "最新情報を裏付けるWeb情報源を取得できませんでした。外部検索API設定を確認してください。": {
+    "ja": "最新情報を裏付けるWeb情報源を取得できませんでした。外部検索API設定を確認してください。",
+    "en": "No web sources supporting current information could be retrieved. Check the external search API settings.",
+    "zh-CN": "无法获取支持最新信息的 Web 来源。请检查外部搜索 API 设置。",
+    "ko": "최신 정보를 뒷받침하는 웹 출처를 가져오지 못했습니다. 외부 검색 API 설정을 확인하세요.",
+    "es": "No se pudieron obtener fuentes web que respalden la información actual. Comprueba los ajustes de la API de búsqueda externa.",
+    "fr": "Aucune source Web étayant les informations actuelles n’a pu être récupérée. Vérifiez les paramètres de l’API de recherche externe.",
+    "de": "Es konnten keine Webquellen zur Bestätigung aktueller Informationen abgerufen werden. Prüfen Sie die Einstellungen der externen Such-API.",
+    "pt-BR": "Não foi possível obter fontes da Web que sustentem informações atuais. Verifique as configurações da API de pesquisa externa."
+  },
+  "「プロバイダー標準のWeb検索」では、選択したAIプロバイダー自身の検索機能で最新情報を確認し、情報源を表示します（追加の検索APIキーは不要です）。Tavily/Brave Searchは専用APIキーで検索します。検索しない場合はモデル単体で回答します。新しい検索には料金が発生する場合があります。外部検索の検証結果は暗号化して短時間だけ再利用し、期限後に自動削除します。第一モデルが一時的に利用できない場合は第二モデルへ一度だけ切り替えます。端末内容は確認済み範囲だけ送信します。": {
+    "ja": "「プロバイダー標準のWeb検索」では、選択したAIプロバイダー自身の検索機能で最新情報を確認し、情報源を表示します（追加の検索APIキーは不要です）。Tavily/Brave Searchは専用APIキーで検索します。検索しない場合はモデル単体で回答します。新しい検索には料金が発生する場合があります。外部検索の検証結果は暗号化して短時間だけ再利用し、期限後に自動削除します。第一モデルが一時的に利用できない場合は第二モデルへ一度だけ切り替えます。端末内容は確認済み範囲だけ送信します。",
+    "en": "With \"Provider built-in web search\", the selected AI provider's own search verifies current information and sources are shown (no extra search API key is needed). Tavily/Brave Search use a dedicated API key. If search is off, the model answers on its own. New searches may incur charges. External search results are encrypted, reused briefly, and deleted after expiry. If the primary model is temporarily unavailable, the secondary model is tried once. Only reviewed terminal content is sent.",
+    "zh-CN": "使用“提供商标准 Web 搜索”时，所选 AI 提供商自身的搜索功能会核实最新信息并显示来源（无需额外的搜索 API 密钥）。Tavily/Brave Search 使用专用 API 密钥。不搜索时模型直接回答。新搜索可能产生费用。外部搜索结果会加密、短暂复用并在到期后删除。第一模型暂时不可用时只尝试一次第二模型。仅发送已确认的终端内容。",
+    "ko": "\"제공자 표준 웹 검색\"에서는 선택한 AI 제공자 자체의 검색 기능으로 최신 정보를 확인하고 출처를 표시합니다(추가 검색 API 키는 필요 없습니다). Tavily/Brave Search는 전용 API 키로 검색합니다. 검색하지 않으면 모델이 단독으로 답변합니다. 새 검색에는 요금이 발생할 수 있습니다. 외부 검색 결과는 암호화되어 잠시 재사용된 뒤 만료 시 삭제됩니다. 기본 모델을 일시적으로 사용할 수 없으면 보조 모델을 한 번 시도합니다. 검토한 터미널 내용만 전송합니다.",
+    "es": "Con «Búsqueda web estándar del proveedor», la función de búsqueda del propio proveedor de IA seleccionado verifica la información actual y muestra las fuentes (no se necesita una clave API de búsqueda adicional). Tavily/Brave Search usan una clave API dedicada. Si la búsqueda está desactivada, el modelo responde por sí solo. Las búsquedas nuevas pueden generar cargos. Los resultados de búsqueda externa se cifran, se reutilizan brevemente y se eliminan al caducar. Si el modelo principal no está disponible temporalmente, se prueba una vez el secundario. Solo se envía contenido del terminal revisado.",
+    "fr": "Avec la « recherche Web standard du fournisseur », la fonction de recherche du fournisseur d’IA sélectionné vérifie les informations actuelles et les sources sont affichées (aucune clé API de recherche supplémentaire n’est requise). Tavily/Brave Search utilisent une clé API dédiée. Si la recherche est désactivée, le modèle répond seul. Les nouvelles recherches peuvent être facturées. Les résultats de recherche externe sont chiffrés, brièvement réutilisés puis supprimés à expiration. Si le modèle principal est temporairement indisponible, le modèle secondaire est essayé une fois. Seul le contenu du terminal validé est envoyé.",
+    "de": "Mit der „Standard-Websuche des Anbieters“ prüft die Suche des ausgewählten KI-Anbieters selbst aktuelle Informationen und zeigt Quellen an (kein zusätzlicher Such-API-Schlüssel nötig). Tavily/Brave Search nutzen einen eigenen API-Schlüssel. Ist die Suche aus, antwortet das Modell allein. Neue Suchen können Kosten verursachen. Externe Suchergebnisse werden verschlüsselt, kurz wiederverwendet und nach Ablauf gelöscht. Ist das primäre Modell vorübergehend nicht verfügbar, wird das sekundäre einmal versucht. Nur geprüfte Terminalinhalte werden gesendet.",
+    "pt-BR": "Com a “Pesquisa na Web padrão do provedor”, a função de pesquisa do próprio provedor de IA selecionado verifica informações atuais e exibe as fontes (não é necessária uma chave de API de pesquisa adicional). Tavily/Brave Search usam uma chave de API dedicada. Se a pesquisa estiver desativada, o modelo responde sozinho. Novas pesquisas podem gerar cobranças. Os resultados de pesquisa externa são criptografados, reutilizados brevemente e excluídos ao expirar. Se o modelo principal estiver temporariamente indisponível, o secundário será tentado uma vez. Somente conteúdo revisado do terminal é enviado."
+  },
+  "Webページから十分な本文を取得できませんでした。": {
+    "ja": "Webページから十分な本文を取得できませんでした。",
+    "en": "Could not extract enough text from the web page.",
+    "zh-CN": "无法从网页提取足够的正文。",
+    "ko": "웹 페이지에서 충분한 본문을 추출하지 못했습니다.",
+    "es": "No se pudo extraer suficiente texto de la página web.",
+    "fr": "Impossible d’extraire suffisamment de texte de la page Web.",
+    "de": "Aus der Webseite konnte nicht genügend Text extrahiert werden.",
+    "pt-BR": "Não foi possível extrair texto suficiente da página da Web."
+  },
+  "Webページが大きすぎます。": {
+    "ja": "Webページが大きすぎます。",
+    "en": "The web page is too large.",
+    "zh-CN": "网页过大。",
+    "ko": "웹 페이지가 너무 큽니다.",
+    "es": "La página web es demasiado grande.",
+    "fr": "La page Web est trop volumineuse.",
+    "de": "Die Webseite ist zu groß.",
+    "pt-BR": "A página da Web é muito grande."
+  },
+  "Webページのリダイレクトが多すぎます。": {
+    "ja": "Webページのリダイレクトが多すぎます。",
+    "en": "The web page has too many redirects.",
+    "zh-CN": "网页重定向次数过多。",
+    "ko": "웹 페이지 리디렉션이 너무 많습니다.",
+    "es": "La página web tiene demasiadas redirecciones.",
+    "fr": "La page Web comporte trop de redirections.",
+    "de": "Die Webseite hat zu viele Weiterleitungen.",
+    "pt-BR": "A página da Web tem redirecionamentos demais."
+  },
+  "Webページ取得エラー: HTTP {0}": {
+    "ja": "Webページ取得エラー: HTTP {0}",
+    "en": "Web page retrieval error: HTTP {0}",
+    "zh-CN": "网页获取错误：HTTP {0}",
+    "ko": "웹 페이지 가져오기 오류: HTTP {0}",
+    "es": "Error al obtener la página web: HTTP {0}",
+    "fr": "Erreur de récupération de la page Web : HTTP {0}",
+    "de": "Fehler beim Abrufen der Webseite: HTTP {0}",
+    "pt-BR": "Erro ao obter a página da Web: HTTP {0}"
+  },
+  "Webページ取得がタイムアウトしました。": {
+    "ja": "Webページ取得がタイムアウトしました。",
+    "en": "Web page retrieval timed out.",
+    "zh-CN": "网页获取超时。",
+    "ko": "웹 페이지 가져오기 시간이 초과되었습니다.",
+    "es": "Se agotó el tiempo para obtener la página web.",
+    "fr": "Le délai de récupération de la page Web a expiré.",
+    "de": "Zeitüberschreitung beim Abrufen der Webseite.",
+    "pt-BR": "A obtenção da página da Web expirou."
+  },
+  "このURLの内容形式は安全なテキストとして取得できません。": {
+    "ja": "このURLの内容形式は安全なテキストとして取得できません。",
+    "en": "This URL’s content type cannot be retrieved as safe text.",
+    "zh-CN": "此 URL 的内容类型无法作为安全文本获取。",
+    "ko": "이 URL의 콘텐츠 형식은 안전한 텍스트로 가져올 수 없습니다.",
+    "es": "El tipo de contenido de esta URL no se puede obtener como texto seguro.",
+    "fr": "Le type de contenu de cette URL ne peut pas être récupéré sous forme de texte sûr.",
+    "de": "Der Inhaltstyp dieser URL kann nicht als sicherer Text abgerufen werden.",
+    "pt-BR": "O tipo de conteúdo desta URL não pode ser obtido como texto seguro."
+  },
+  "ローカルまたは非公開アドレスのWebページは取得できません。": {
+    "ja": "ローカルまたは非公開アドレスのWebページは取得できません。",
+    "en": "Web pages at local or private addresses cannot be retrieved.",
+    "zh-CN": "无法获取本地或私有地址的网页。",
+    "ko": "로컬 또는 비공개 주소의 웹 페이지는 가져올 수 없습니다.",
+    "es": "No se pueden obtener páginas web de direcciones locales o privadas.",
+    "fr": "Les pages Web situées à des adresses locales ou privées ne peuvent pas être récupérées.",
+    "de": "Webseiten unter lokalen oder privaten Adressen können nicht abgerufen werden.",
+    "pt-BR": "Páginas da Web em endereços locais ou privados não podem ser obtidas."
+  },
+  "取得できるWebページは公開HTTPS URLだけです。": {
+    "ja": "取得できるWebページは公開HTTPS URLだけです。",
+    "en": "Only public HTTPS URLs can be retrieved.",
+    "zh-CN": "只能获取公开的 HTTPS URL。",
+    "ko": "공개 HTTPS URL만 가져올 수 있습니다.",
+    "es": "Solo se pueden obtener URL HTTPS públicas.",
+    "fr": "Seules les URL HTTPS publiques peuvent être récupérées.",
+    "de": "Nur öffentliche HTTPS-URLs können abgerufen werden.",
+    "pt-BR": "Somente URLs HTTPS públicas podem ser obtidas."
+  },
+  "⛔ 自動実行停止": {
+    "ja": "⛔ 自動実行停止",
+    "en": "⛔ Automatic execution stopped",
+    "zh-CN": "⛔ 已停止自动执行",
+    "ko": "⛔ 자동 실행 중지",
+    "es": "⛔ Ejecución automática detenida",
+    "fr": "⛔ Exécution automatique arrêtée",
+    "de": "⛔ Automatische Ausführung gestoppt",
+    "pt-BR": "⛔ Execução automática interrompida"
+  },
+  "OS中核またはサービスを変更": {
+    "ja": "OS中核またはサービスを変更",
+    "en": "Changes OS core components or services",
+    "zh-CN": "更改操作系统核心组件或服务",
+    "ko": "OS 핵심 구성 요소 또는 서비스 변경",
+    "es": "Cambia componentes centrales del SO o servicios",
+    "fr": "Modifie des composants centraux du SE ou des services",
+    "de": "Ändert Betriebssystem-Kernkomponenten oder Dienste",
+    "pt-BR": "Altera componentes centrais do SO ou serviços"
+  },
+  "パッケージ管理またはOS中核の不整合を検出": {
+    "ja": "パッケージ管理またはOS中核の不整合を検出",
+    "en": "Package manager or OS core inconsistency detected",
+    "zh-CN": "检测到软件包管理器或操作系统核心不一致",
+    "ko": "패키지 관리자 또는 OS 핵심 불일치 감지",
+    "es": "Se detectó una incoherencia en el gestor de paquetes o el núcleo del SO",
+    "fr": "Incohérence détectée dans le gestionnaire de paquets ou le cœur du SE",
+    "de": "Inkonsistenz in Paketverwaltung oder Betriebssystemkern erkannt",
+    "pt-BR": "Inconsistência detectada no gerenciador de pacotes ou núcleo do SO"
+  },
+  "パッケージ状態を変更": {
+    "ja": "パッケージ状態を変更",
+    "en": "Changes package state",
+    "zh-CN": "更改软件包状态",
+    "ko": "패키지 상태 변경",
+    "es": "Cambia el estado de paquetes",
+    "fr": "Modifie l’état des paquets",
+    "de": "Ändert den Paketstatus",
+    "pt-BR": "Altera o estado dos pacotes"
+  },
+  "安全停止: 以後のAI提案による変更コマンドは自動実行できません。読み取り専用診断と手動復旧計画を優先してください。": {
+    "ja": "安全停止: 以後のAI提案による変更コマンドは自動実行できません。読み取り専用診断と手動復旧計画を優先してください。",
+    "en": "Safety stop: further AI-proposed change commands cannot be run automatically. Prioritize read-only diagnostics and a manual recovery plan.",
+    "zh-CN": "安全停止：之后无法自动运行 AI 建议的更改命令。请优先进行只读诊断并制定手动恢复计划。",
+    "ko": "안전 중지: 이후 AI가 제안하는 변경 명령은 자동 실행할 수 없습니다. 읽기 전용 진단과 수동 복구 계획을 우선하세요.",
+    "es": "Parada de seguridad: ya no se pueden ejecutar automáticamente comandos de cambio propuestos por la IA. Prioriza diagnósticos de solo lectura y un plan de recuperación manual.",
+    "fr": "Arrêt de sécurité : les commandes de modification proposées ensuite par l’IA ne peuvent plus être exécutées automatiquement. Privilégiez les diagnostics en lecture seule et un plan de récupération manuel.",
+    "de": "Sicherheitsstopp: Weitere von der KI vorgeschlagene Änderungsbefehle können nicht automatisch ausgeführt werden. Priorisieren Sie Nur-Lese-Diagnosen und einen manuellen Wiederherstellungsplan.",
+    "pt-BR": "Parada de segurança: outros comandos de alteração sugeridos pela IA não podem ser executados automaticamente. Priorize diagnósticos somente leitura e um plano de recuperação manual."
+  },
+  "広範囲または強制的なパッケージ操作": {
+    "ja": "広範囲または強制的なパッケージ操作",
+    "en": "Broad or forced package operation",
+    "zh-CN": "大范围或强制软件包操作",
+    "ko": "광범위하거나 강제적인 패키지 작업",
+    "es": "Operación de paquetes amplia o forzada",
+    "fr": "Opération de paquets étendue ou forcée",
+    "de": "Umfassender oder erzwungener Paketvorgang",
+    "pt-BR": "Operação de pacote ampla ou forçada"
+  },
+  "高影響操作です。実行対象を確認するため接続名「{0}」を入力してください。": {
+    "ja": "高影響操作です。実行対象を確認するため接続名「{0}」を入力してください。",
+    "en": "This is a high-impact operation. Enter the connection name “{0}” to confirm the target.",
+    "zh-CN": "这是高影响操作。请输入连接名称“{0}”以确认目标。",
+    "ko": "영향이 큰 작업입니다. 대상을 확인하려면 연결 이름 “{0}”을 입력하세요.",
+    "es": "Esta es una operación de alto impacto. Introduce el nombre de conexión «{0}» para confirmar el destino.",
+    "fr": "Cette opération a un impact élevé. Saisissez le nom de connexion « {0} » pour confirmer la cible.",
+    "de": "Dies ist ein Vorgang mit hoher Auswirkung. Geben Sie den Verbindungsnamen „{0}“ ein, um das Ziel zu bestätigen.",
+    "pt-BR": "Esta é uma operação de alto impacto. Digite o nome da conexão “{0}” para confirmar o destino."
+  },
+  "接続名が一致しないため実行を中止しました": {
+    "ja": "接続名が一致しないため実行を中止しました",
+    "en": "Execution canceled because the connection name did not match",
+    "zh-CN": "连接名称不匹配，已取消执行",
+    "ko": "연결 이름이 일치하지 않아 실행을 취소했습니다",
+    "es": "Ejecución cancelada porque el nombre de conexión no coincide",
+    "fr": "Exécution annulée car le nom de connexion ne correspond pas",
+    "de": "Ausführung abgebrochen, da der Verbindungsname nicht übereinstimmt",
+    "pt-BR": "Execução cancelada porque o nome da conexão não corresponde"
+  },
+  "前のコマンド失敗により変更操作を停止中: {0}": {
+    "ja": "前のコマンド失敗により変更操作を停止中: {0}",
+    "en": "Change operations are stopped due to the previous command failure: {0}",
+    "zh-CN": "由于上一条命令失败，更改操作已停止：{0}",
+    "ko": "이전 명령 실패로 변경 작업이 중지됨: {0}",
+    "es": "Las operaciones de cambio están detenidas por el fallo del comando anterior: {0}",
+    "fr": "Les opérations de modification sont arrêtées en raison de l’échec de la commande précédente : {0}",
+    "de": "Änderungsvorgänge sind wegen des vorherigen Befehlsfehlers gestoppt: {0}",
+    "pt-BR": "As operações de alteração estão interrompidas devido à falha do comando anterior: {0}"
+  },
   "\n\nこれは診断のみです。ターミナル接続は開始していません。左の接続先名をクリックすると新しいタブで接続します。": {
     "ja": "\n\nこれは診断のみです。ターミナル接続は開始していません。左の接続先名をクリックすると新しいタブで接続します。",
     "en": "This is diagnostic only.Terminal connection has not started.Click on the destination name on the left to connect in a new tab.",
@@ -7999,6 +8319,16 @@
     "de": " — aktueller Informationscache wiederverwendet",
     "pt-BR": " — cache de informações atuais reutilizado"
   },
+  " — Web検索失敗のため未検証": {
+    "ja": " — Web検索失敗のため未検証",
+    "en": " — unverified because web search failed",
+    "zh-CN": " — 因 Web 搜索失败而未验证",
+    "ko": " — 웹 검색 실패로 미검증",
+    "es": " — sin verificar porque falló la búsqueda web",
+    "fr": " — non vérifié car la recherche Web a échoué",
+    "de": " — nicht verifiziert, da die Websuche fehlschlug",
+    "pt-BR": " — não verificado porque a pesquisa na Web falhou"
+  },
   "最新情報を裏付けるWeb情報源を取得できませんでした。検索対応モデルとAPI設定を確認してください。": {
     "ja": "最新情報を裏付けるWeb情報源を取得できませんでした。検索対応モデルとAPI設定を確認してください。",
     "en": "Could not obtain web sources supporting current information. Check the search-capable model and API settings.",
@@ -8048,5 +8378,285 @@
     "fr": "Arrêter l’attente du résultat de la commande IA et examiner le résultat partiel capturé jusqu’ici ?",
     "de": "Warten auf das KI-Befehlsergebnis beenden und das bisher erfasste Teilergebnis prüfen?",
     "pt-BR": "Parar de aguardar o resultado do comando de IA e revisar o resultado parcial capturado até agora?"
+  },
+  "Google Search GroundingはGemini 3以降の無料枠では利用できません。これは通常のTPM表示とは別枠です。課金を有効にするか、無料枠で検索可能なGemini 2.5 Flash／Flash-Liteを選択してください。": {
+    "ja": "Google Search GroundingはGemini 3以降の無料枠では利用できません。これは通常のTPM表示とは別枠です。課金を有効にするか、無料枠で検索可能なGemini 2.5 Flash／Flash-Liteを選択してください。",
+    "en": "Google Search Grounding is unavailable on the free tier for Gemini 3 and later. This quota is separate from the normal TPM display. Enable billing, or select Gemini 2.5 Flash/Flash-Lite, which supports search on the free tier.",
+    "zh-CN": "Gemini 3 及更高版本的免费层无法使用 Google Search Grounding。此配额与普通 TPM 显示分开。请启用结算，或选择免费层支持搜索的 Gemini 2.5 Flash/Flash-Lite。",
+    "ko": "Gemini 3 이상 무료 등급에서는 Google Search Grounding을 사용할 수 없습니다. 이 할당량은 일반 TPM 표시와 별개입니다. 결제를 활성화하거나 무료 등급에서 검색을 지원하는 Gemini 2.5 Flash/Flash-Lite를 선택하세요.",
+    "es": "Google Search Grounding no está disponible en el nivel gratuito para Gemini 3 y posteriores. Esta cuota es independiente del TPM normal. Active la facturación o seleccione Gemini 2.5 Flash/Flash-Lite, que admite búsquedas en el nivel gratuito.",
+    "fr": "Google Search Grounding n’est pas disponible dans l’offre gratuite pour Gemini 3 et versions ultérieures. Ce quota est distinct du TPM habituel. Activez la facturation ou choisissez Gemini 2.5 Flash/Flash-Lite, compatible avec la recherche gratuite.",
+    "de": "Google Search Grounding ist im kostenlosen Tarif für Gemini 3 und höher nicht verfügbar. Dieses Kontingent ist von der normalen TPM-Anzeige getrennt. Aktivieren Sie die Abrechnung oder wählen Sie Gemini 2.5 Flash/Flash-Lite mit kostenloser Suche.",
+    "pt-BR": "O Google Search Grounding não está disponível no nível gratuito para o Gemini 3 e posteriores. Essa cota é separada do TPM normal. Ative o faturamento ou selecione Gemini 2.5 Flash/Flash-Lite, que oferece pesquisa no nível gratuito."
+  },
+  "Google検索枠を利用できないモデルから、無料枠対応の {0} へ自動切替しました": {
+    "ja": "Google検索枠を利用できないモデルから、無料枠対応の {0} へ自動切替しました",
+    "en": "Automatically switched from a model without an available Google Search quota to free-tier-compatible {0}.",
+    "zh-CN": "已从无法使用 Google 搜索配额的模型自动切换到支持免费层的 {0}。",
+    "ko": "Google 검색 할당량을 사용할 수 없는 모델에서 무료 등급을 지원하는 {0}(으)로 자동 전환했습니다.",
+    "es": "Se cambió automáticamente de un modelo sin cuota de Búsqueda de Google disponible a {0}, compatible con el nivel gratuito.",
+    "fr": "Passage automatique d’un modèle sans quota de recherche Google disponible à {0}, compatible avec l’offre gratuite.",
+    "de": "Automatischer Wechsel von einem Modell ohne verfügbares Google-Suchkontingent zum kostenlosen {0}.",
+    "pt-BR": "Alternado automaticamente de um modelo sem cota disponível da Pesquisa Google para {0}, compatível com o nível gratuito."
+  },
+  "Basic認証": {
+    "ja": "Basic認証",
+    "en": "Basic authentication",
+    "zh-CN": "Basic 认证",
+    "ko": "Basic 인증",
+    "es": "Autenticación básica",
+    "fr": "Authentification Basic",
+    "de": "Basic-Authentifizierung",
+    "pt-BR": "Autenticação Basic"
+  },
+  "アカウントまたは認証情報の変更": {
+    "ja": "アカウントまたは認証情報の変更",
+    "en": "Account or credential change",
+    "zh-CN": "账户或凭据更改",
+    "ko": "계정 또는 자격 증명 변경",
+    "es": "Cambio de cuenta o credenciales",
+    "fr": "Modification de compte ou d’identifiants",
+    "de": "Konto- oder Anmeldedatenänderung",
+    "pt-BR": "Alteração de conta ou credenciais"
+  },
+  "システムファイルへの上書き": {
+    "ja": "システムファイルへの上書き",
+    "en": "System file overwrite",
+    "zh-CN": "系统文件覆盖",
+    "ko": "시스템 파일 덮어쓰기",
+    "es": "Sobrescritura de archivos del sistema",
+    "fr": "Écrasement de fichiers système",
+    "de": "Überschreiben von Systemdateien",
+    "pt-BR": "Sobrescrita de arquivos do sistema"
+  },
+  "プロセスの強制終了": {
+    "ja": "プロセスの強制終了",
+    "en": "Forced process termination",
+    "zh-CN": "强制终止进程",
+    "ko": "프로세스 강제 종료",
+    "es": "Terminación forzada de procesos",
+    "fr": "Arrêt forcé de processus",
+    "de": "Erzwungenes Beenden von Prozessen",
+    "pt-BR": "Encerramento forçado de processos"
+  },
+  "定期実行タスクの削除": {
+    "ja": "定期実行タスクの削除",
+    "en": "Scheduled task deletion",
+    "zh-CN": "删除计划任务",
+    "ko": "예약 작업 삭제",
+    "es": "Eliminación de tareas programadas",
+    "fr": "Suppression de tâches planifiées",
+    "de": "Löschen geplanter Aufgaben",
+    "pt-BR": "Exclusão de tarefas agendadas"
+  },
+  "重大な操作エラーを検出": {
+    "ja": "重大な操作エラーを検出",
+    "en": "Detected a critical operation error",
+    "zh-CN": "检测到严重的操作错误",
+    "ko": "심각한 작업 오류를 감지했습니다",
+    "es": "Se detectó un error de operación crítico",
+    "fr": "Erreur d’opération critique détectée",
+    "de": "Kritischer Betriebsfehler erkannt",
+    "pt-BR": "Erro crítico de operação detectado"
+  },
+  "\n自動転送{0}件の待受ホストがループバック以外のため 127.0.0.1 に変更しました。": {
+    "ja": "\n自動転送{0}件の待受ホストがループバック以外のため 127.0.0.1 に変更しました。",
+    "en": "\nChanged the listen host of {0} auto-forward(s) to 127.0.0.1 because it was not a loopback address.",
+    "zh-CN": "\n已将 {0} 条自动转发的监听主机改为 127.0.0.1，因为它不是回环地址。",
+    "ko": "\n자동 전달 {0}건의 수신 호스트가 루프백 주소가 아니어서 127.0.0.1로 변경했습니다.",
+    "es": "\nSe cambió el host de escucha de {0} reenvío(s) automático(s) a 127.0.0.1 porque no era una dirección de loopback.",
+    "fr": "\nL’hôte d’écoute de {0} transfert(s) automatique(s) a été remplacé par 127.0.0.1 car ce n’était pas une adresse de bouclage.",
+    "de": "\nDer Lauschen-Host von {0} automatischen Weiterleitung(en) wurde auf 127.0.0.1 geändert, da es keine Loopback-Adresse war.",
+    "pt-BR": "\nO host de escuta de {0} encaminhamento(s) automático(s) foi alterado para 127.0.0.1 porque não era um endereço de loopback."
+  },
+  "\nSSH Agent転送が有効な接続が{0}件含まれます。信頼できないサーバーでは接続前に無効化してください。": {
+    "ja": "\nSSH Agent転送が有効な接続が{0}件含まれます。信頼できないサーバーでは接続前に無効化してください。",
+    "en": "\n{0} connection(s) have SSH agent forwarding enabled. Disable it before connecting to untrusted servers.",
+    "zh-CN": "\n有 {0} 条连接启用了 SSH 代理转发。连接不受信任的服务器前请先将其禁用。",
+    "ko": "\nSSH 에이전트 전달이 활성화된 연결이 {0}건 포함되어 있습니다. 신뢰할 수 없는 서버에 연결하기 전에 비활성화하세요.",
+    "es": "\n{0} conexión(es) tienen activado el reenvío de agente SSH. Desactívelo antes de conectarse a servidores no confiables.",
+    "fr": "\n{0} connexion(s) ont le transfert d’agent SSH activé. Désactivez-le avant de vous connecter à des serveurs non fiables.",
+    "de": "\nBei {0} Verbindung(en) ist die SSH-Agent-Weiterleitung aktiviert. Deaktivieren Sie sie, bevor Sie sich mit nicht vertrauenswürdigen Servern verbinden.",
+    "pt-BR": "\n{0} conexão(ões) têm o encaminhamento de agente SSH ativado. Desative-o antes de se conectar a servidores não confiáveis."
+  },
+  "許可されていないIPC要求です。": {
+    "ja": "許可されていないIPC要求です。",
+    "en": "Unauthorized IPC request.",
+    "zh-CN": "未经授权的 IPC 请求。",
+    "ko": "허용되지 않은 IPC 요청입니다.",
+    "es": "Solicitud IPC no autorizada.",
+    "fr": "Requête IPC non autorisée.",
+    "de": "Nicht autorisierte IPC-Anforderung.",
+    "pt-BR": "Solicitação IPC não autorizada."
+  },
+  "読み取りパスが不正です。": {
+    "ja": "読み取りパスが不正です。",
+    "en": "Invalid read path.",
+    "zh-CN": "读取路径无效。",
+    "ko": "읽기 경로가 올바르지 않습니다.",
+    "es": "Ruta de lectura no válida.",
+    "fr": "Chemin de lecture non valide.",
+    "de": "Ungültiger Lesepfad.",
+    "pt-BR": "Caminho de leitura inválido."
+  },
+  "ファイルダイアログで選択されていないファイルは読み取れません。": {
+    "ja": "ファイルダイアログで選択されていないファイルは読み取れません。",
+    "en": "Files not selected in the file dialog cannot be read.",
+    "zh-CN": "无法读取未在文件对话框中选择的文件。",
+    "ko": "파일 대화 상자에서 선택되지 않은 파일은 읽을 수 없습니다.",
+    "es": "No se pueden leer archivos no seleccionados en el diálogo de archivos.",
+    "fr": "Les fichiers non sélectionnés dans la boîte de dialogue ne peuvent pas être lus.",
+    "de": "Dateien, die nicht im Dateidialog ausgewählt wurden, können nicht gelesen werden.",
+    "pt-BR": "Arquivos não selecionados na caixa de diálogo de arquivos não podem ser lidos."
+  },
+  "読み取り可能なファイルは2MBまでです。": {
+    "ja": "読み取り可能なファイルは2MBまでです。",
+    "en": "Readable files are limited to 2 MB.",
+    "zh-CN": "可读取的文件上限为 2 MB。",
+    "ko": "읽을 수 있는 파일은 최대 2MB입니다.",
+    "es": "Los archivos legibles están limitados a 2 MB.",
+    "fr": "Les fichiers lisibles sont limités à 2 Mo.",
+    "de": "Lesbare Dateien sind auf 2 MB begrenzt.",
+    "pt-BR": "Arquivos legíveis são limitados a 2 MB."
+  },
+  "バックアップファイルが大きすぎます（上限50MB）。": {
+    "ja": "バックアップファイルが大きすぎます（上限50MB）。",
+    "en": "The backup file is too large (limit 50 MB).",
+    "zh-CN": "备份文件过大（上限 50 MB）。",
+    "ko": "백업 파일이 너무 큽니다(상한 50MB).",
+    "es": "El archivo de copia de seguridad es demasiado grande (límite de 50 MB).",
+    "fr": "Le fichier de sauvegarde est trop volumineux (limite de 50 Mo).",
+    "de": "Die Sicherungsdatei ist zu groß (Limit 50 MB).",
+    "pt-BR": "O arquivo de backup é muito grande (limite de 50 MB)."
+  },
+  "一時ファイルを作成できませんでした。": {
+    "ja": "一時ファイルを作成できませんでした。",
+    "en": "Could not create a temporary file.",
+    "zh-CN": "无法创建临时文件。",
+    "ko": "임시 파일을 만들 수 없었습니다.",
+    "es": "No se pudo crear un archivo temporal.",
+    "fr": "Impossible de créer un fichier temporaire.",
+    "de": "Temporäre Datei konnte nicht erstellt werden.",
+    "pt-BR": "Não foi possível criar um arquivo temporário."
+  },
+  "旧形式のまま復元する": {
+    "ja": "旧形式のまま復元する",
+    "en": "Restore the legacy format anyway",
+    "zh-CN": "仍恢复旧格式",
+    "ko": "이전 형식 그대로 복원",
+    "es": "Restaurar el formato antiguo de todos modos",
+    "fr": "Restaurer quand même l'ancien format",
+    "de": "Altes Format trotzdem wiederherstellen",
+    "pt-BR": "Restaurar o formato antigo mesmo assim"
+  },
+  "このバックアップは旧形式（v1）です": {
+    "ja": "このバックアップは旧形式（v1）です",
+    "en": "This backup is in the legacy format (v1)",
+    "zh-CN": "此备份为旧格式（v1）",
+    "ko": "이 백업은 이전 형식(v1)입니다",
+    "es": "Esta copia de seguridad está en el formato antiguo (v1)",
+    "fr": "Cette sauvegarde est à l'ancien format (v1)",
+    "de": "Dieses Backup hat das alte Format (v1)",
+    "pt-BR": "Este backup está no formato antigo (v1)"
+  },
+  "旧形式は現在の形式より保護が弱く、復元後の初回アンロック時に新しい形式への移行が必要です。このまま復元しますか？": {
+    "ja": "旧形式は現在の形式より保護が弱く、復元後の初回アンロック時に新しい形式への移行が必要です。このまま復元しますか？",
+    "en": "The legacy format is less protected than the current one, and migration to the new format will be required at the first unlock after restoring. Restore anyway?",
+    "zh-CN": "旧格式的保护弱于当前格式，恢复后首次解锁时需要迁移到新格式。仍要恢复吗？",
+    "ko": "이전 형식은 현재 형식보다 보호가 약하며, 복원 후 첫 잠금 해제 시 새 형식으로 마이그레이션해야 합니다. 이대로 복원하시겠습니까?",
+    "es": "El formato antiguo está menos protegido que el actual y, tras restaurar, se requerirá la migración al nuevo formato en el primer desbloqueo. ¿Restaurar de todos modos?",
+    "fr": "L'ancien format est moins protégé que le format actuel, et une migration vers le nouveau format sera requise au premier déverrouillage après la restauration. Restaurer quand même ?",
+    "de": "Das alte Format ist schwächer geschützt als das aktuelle, und nach der Wiederherstellung ist beim ersten Entsperren eine Migration in das neue Format erforderlich. Trotzdem wiederherstellen?",
+    "pt-BR": "O formato antigo é menos protegido que o atual e, após a restauração, a migração para o novo formato será necessária no primeiro desbloqueio. Restaurar mesmo assim?"
+  },
+  "自動転送をLANに公開する（危険）": {
+    "ja": "自動転送をLANに公開する（危険）",
+    "en": "Expose auto forwards on the LAN (dangerous)",
+    "zh-CN": "将自动转发公开到局域网（危险）",
+    "ko": "자동 전달을 LAN에 공개(위험)",
+    "es": "Exponer los reenvíos automáticos en la LAN (peligroso)",
+    "fr": "Exposer les transferts automatiques sur le LAN (dangereux)",
+    "de": "Automatische Weiterleitungen im LAN freigeben (gefährlich)",
+    "pt-BR": "Expor encaminhamentos automáticos na LAN (perigoso)"
+  },
+  "待受ホストがループバック以外の自動転送を、LANから到達可能な状態で開始します。無認証のSOCKS5プロキシなどが公開されるおそれがあります。": {
+    "ja": "待受ホストがループバック以外の自動転送を、LANから到達可能な状態で開始します。無認証のSOCKS5プロキシなどが公開されるおそれがあります。",
+    "en": "Auto forwards whose listen host is not loopback will be started reachable from the LAN. Unauthenticated SOCKS5 proxies and similar services may become exposed.",
+    "zh-CN": "监听主机不是回环地址的自动转发将以可从局域网访问的状态启动。无身份验证的 SOCKS5 代理等可能会被公开。",
+    "ko": "수신 대기 호스트가 루프백이 아닌 자동 전달은 LAN에서 접근 가능한 상태로 시작됩니다. 인증 없는 SOCKS5 프록시 등이 공개될 수 있습니다.",
+    "es": "Los reenvíos automáticos cuyo host de escucha no sea loopback se iniciarán accesibles desde la LAN. Podrían quedar expuestos proxies SOCKS5 sin autenticación y servicios similares.",
+    "fr": "Les transferts automatiques dont l’hôte d’écoute n’est pas en boucle locale seront démarrés accessibles depuis le LAN. Des proxys SOCKS5 sans authentification et des services similaires peuvent être exposés.",
+    "de": "Automatische Weiterleitungen, deren Lausch-Host nicht Loopback ist, werden aus dem LAN erreichbar gestartet. Unauthentifizierte SOCKS5-Proxys und ähnliche Dienste können dadurch offengelegt werden.",
+    "pt-BR": "Encaminhamentos automáticos cujo host de escuta não seja loopback serão iniciados acessíveis pela LAN. Proxies SOCKS5 sem autenticação e serviços semelhantes podem ficar expostos."
+  },
+  "自動転送の待受ホストがループバック以外のため 127.0.0.1 で開始しました": {
+    "ja": "自動転送の待受ホストがループバック以外のため 127.0.0.1 で開始しました",
+    "en": "An auto forward listen host was not loopback, so it was started on 127.0.0.1",
+    "zh-CN": "自动转发的监听主机不是回环地址，因此已在 127.0.0.1 上启动",
+    "ko": "자동 전달의 수신 대기 호스트가 루프백이 아니어서 127.0.0.1에서 시작했습니다",
+    "es": "El host de escucha de un reenvío automático no era loopback, por lo que se inició en 127.0.0.1",
+    "fr": "L’hôte d’écoute d’un transfert automatique n’était pas en boucle locale, il a donc été démarré sur 127.0.0.1",
+    "de": "Ein Lausch-Host einer automatischen Weiterleitung war nicht Loopback, daher wurde sie auf 127.0.0.1 gestartet",
+    "pt-BR": "O host de escuta de um encaminhamento automático não era loopback, então foi iniciado em 127.0.0.1"
+  },
+  "自動転送{0}件の待受ホストを 127.0.0.1 に変更して保存しました。": {
+    "ja": "自動転送{0}件の待受ホストを 127.0.0.1 に変更して保存しました。",
+    "en": "Changed the listen host of {0} auto forward(s) to 127.0.0.1 before saving.",
+    "zh-CN": "保存前已将 {0} 条自动转发的监听主机改为 127.0.0.1。",
+    "ko": "저장하기 전에 자동 전달 {0}개의 수신 대기 호스트를 127.0.0.1로 변경했습니다.",
+    "es": "Se cambió el host de escucha de {0} reenvío(s) automático(s) a 127.0.0.1 antes de guardar.",
+    "fr": "L’hôte d’écoute de {0} transfert(s) automatique(s) a été remplacé par 127.0.0.1 avant l’enregistrement.",
+    "de": "Der Lausch-Host von {0} automatischen Weiterleitung(en) wurde vor dem Speichern auf 127.0.0.1 geändert.",
+    "pt-BR": "O host de escuta de {0} encaminhamento(s) automático(s) foi alterado para 127.0.0.1 antes de salvar."
+  },
+  "保存されたワークスペースの形式が不正なため復元を中止しました": {
+    "ja": "保存されたワークスペースの形式が不正なため復元を中止しました",
+    "en": "Restore was cancelled because the saved workspace format is invalid",
+    "zh-CN": "由于保存的工作区格式无效，已取消恢复",
+    "ko": "저장된 작업 공간 형식이 올바르지 않아 복원을 중단했습니다",
+    "es": "La restauración se canceló porque el formato del espacio de trabajo guardado no es válido",
+    "fr": "La restauration a été annulée car le format de l’espace de travail enregistré est invalide",
+    "de": "Die Wiederherstellung wurde abgebrochen, da das Format des gespeicherten Arbeitsbereichs ungültig ist",
+    "pt-BR": "A restauração foi cancelada porque o formato do espaço de trabalho salvo é inválido"
+  },
+  "保存する値が大きすぎます（上限2MB）。": {
+    "ja": "保存する値が大きすぎます（上限2MB）。",
+    "en": "The value to save is too large (limit 2 MB).",
+    "zh-CN": "要保存的值过大（上限 2 MB）。",
+    "ko": "저장할 값이 너무 큽니다(상한 2MB).",
+    "es": "El valor a guardar es demasiado grande (límite de 2 MB).",
+    "fr": "La valeur à enregistrer est trop volumineuse (limite de 2 Mo).",
+    "de": "Der zu speichernde Wert ist zu groß (Limit 2 MB).",
+    "pt-BR": "O valor a salvar é muito grande (limite de 2 MB)."
+  },
+  "接続先ホストが不正です。": {
+    "ja": "接続先ホストが不正です。",
+    "en": "Invalid destination host.",
+    "zh-CN": "目标主机无效。",
+    "ko": "연결 대상 호스트가 올바르지 않습니다.",
+    "es": "Host de destino no válido.",
+    "fr": "Hôte de destination non valide.",
+    "de": "Ungültiger Zielhost.",
+    "pt-BR": "Host de destino inválido."
+  },
+  "ユーザー名が不正です。": {
+    "ja": "ユーザー名が不正です。",
+    "en": "Invalid user name.",
+    "zh-CN": "用户名无效。",
+    "ko": "사용자 이름이 올바르지 않습니다.",
+    "es": "Nombre de usuario no válido.",
+    "fr": "Nom d'utilisateur non valide.",
+    "de": "Ungültiger Benutzername.",
+    "pt-BR": "Nome de usuário inválido."
+  },
+  "ポートが不正です。": {
+    "ja": "ポートが不正です。",
+    "en": "Invalid port.",
+    "zh-CN": "端口无效。",
+    "ko": "포트가 올바르지 않습니다.",
+    "es": "Puerto no válido.",
+    "fr": "Port non valide.",
+    "de": "Ungültiger Port.",
+    "pt-BR": "Porta inválida."
   }
 }

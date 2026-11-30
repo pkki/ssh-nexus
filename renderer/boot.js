@@ -3,8 +3,14 @@
 // main renderer bundle reaches the unlock UI.
 (function () {
   function tr(value) { return window.I18n && window.I18n.t ? window.I18n.t(value) : value; }
+  function sanitize(value) {
+    return String(value || '')
+      .replace(/[A-Za-z]:\\[^\s'"]+/g, '<path>')
+      .replace(/\/(?:home|Users)\/[^\s'"]+/g, '<path>')
+      .slice(0, 500);
+  }
   function report(kind, detail) {
-    var text = kind + ': ' + tr(detail);
+    var text = kind + ': ' + sanitize(tr(detail));
     try { if (window.api && window.api.diagnostics) window.api.diagnostics.log(text); } catch (_) {}
     var box = document.getElementById('unlockBox');
     if (box) {

@@ -10,11 +10,50 @@ function terminalEncoding(value) {
   return ({utf8:'utf8',utf_8:'utf8',shift_jis:'shift_jis',sjis:'shift_jis',euc_jp:'euc-jp',eucjp:'euc-jp'})[encoding] || 'utf8';
 }
 
+// Loopback detection for tunnel bind addresses. Tunnels must never silently
+// listen on non-loopback interfaces (an imported profile or auto-tunnel could
+// otherwise expose an unauthenticated SOCKS5 / port forward to the LAN), so
+// anything that is not clearly loopback is forced back to 127.0.0.1 unless the
+// config explicitly opts in with allowNonLoopback:true.
+function isLoopbackHost(host) {
+  const value=String(host||'').trim().toLowerCase().replace(/^\[/,'').replace(/\]$/,'');
+  if(!value)return false;
+  if(value==='localhost'||value.endsWith('.localhost'))return true;
+  if(value==='::1'||value==='0:0:0:0:0:0:0:1')return true;
+  if(value.startsWith('::ffff:'))return isLoopbackHost(value.slice(7));
+  const parts=value.split('.');
+  if(parts.length===4&&parts.every(p=>/^\d{1,3}$/.test(p)&&Number(p)<=255))return Number(parts[0])===127;
+  return false;
+}
+// Sanitize a server-supplied file name for local folder downloads. Beyond
+// path separators, Windows treats ':' (NTFS alternate data streams), the
+// other <>?"*| characters, control characters, trailing dots/spaces, and
+// reserved device names (CON, NUL, COM1...) specially, so neutralize all of
+// them; a name that becomes empty falls back to '_'.
+const WINDOWS_RESERVED_NAME=/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\..*)?$/i;
+function sanitizeDownloadName(name) {
+  let safe=String(name||'').replace(/[\\/:*?"<>|\u0000-\u001f\u007f]/g,'_').replace(/[. ]+$/,'');
+  if(WINDOWS_RESERVED_NAME.test(safe))safe='_'+safe;
+  return safe||'_';
+}
+
+function resolveBindHost(requested,config) {
+  const host=String(requested||'127.0.0.1').trim()||'127.0.0.1';
+  if(config&&config.allowNonLoopback===true)return host;
+  return isLoopbackHost(host)?host:'127.0.0.1';
+}
+
+function clampPort(value) {
+  const port = Number(value);
+  if (!Number.isInteger(port) || port < 1 || port > 65535) return 22;
+  return port;
+}
+
 function connectionOptions(opts) {
   const timeoutSeconds = Math.min(120, Math.max(5, Number(opts.timeoutSeconds) || 8));
   const result = {
     host: opts.host,
-    port: Number(opts.port) || 22,
+    port: clampPort(opts.port),
     username: opts.username,
     readyTimeout: timeoutSeconds * 1000,
     keepaliveInterval: Number(opts.keepaliveIntervalSeconds) === 0 ? 0 : Math.min(300, Math.max(5, Number(opts.keepaliveIntervalSeconds) || 10)) * 1000,
@@ -119,7 +158,10 @@ class SshManager {
     // Keep the latest requested geometry even before the remote shell exists.
     // This avoids a race where xterm fits first, the resize is dropped, and
     // tmux/byobu starts permanently at the 80x24 fallback size.
-    const session = { id, client, jumpClients: [], stream: null, connected: false, info: opts, cols:initialCols, rows:initialRows, sftp: null, tunnels: new Map(), transferStreams:new Set() };
+    // Keep only the non-secret fields other code reads from session.info
+    // (list(): host/username, write(): encoding). Credentials from opts must
+    // not linger in the session object for its whole lifetime.
+    const session = { id, client, jumpClients: [], stream: null, connected: false, info: { host: opts.host, username: opts.username, encoding: opts.encoding }, cols:initialCols, rows:initialRows, sftp: null, sftpPromise: null, tunnels: new Map(), transferStreams:new Set() };
     this.sessions.set(id, session);
     const status = (stage, message) => onStatus && onStatus(id, stage, message);
 
@@ -174,6 +216,12 @@ class SshManager {
         this.sessions.delete(id);
       }, { id, onChallenge });
     } catch (e) {
+      // Synchronous configuration errors (e.g. connectionOptions throwing for
+      // a missing SSH Agent) reach here without any client event firing, so
+      // clean up explicitly or the never-connected session stays in the map.
+      try { client.end(); } catch (_) {}
+      for(const jump of session.jumpClients||[]){try{jump.end();}catch(_){}}
+      this.sessions.delete(id);
       onError && onError(id, friendlyError(e, opts));
     }
     return id;
@@ -266,14 +314,19 @@ class SshManager {
   getSftp(id) {
     const s = this._requireConnected(id);
     if (s.sftp) return Promise.resolve(s.sftp);
-    return new Promise((resolve, reject) => {
+    // Share one in-flight creation promise so concurrent callers cannot open
+    // two SFTP channels and leak the overwritten one.
+    if (s.sftpPromise) return s.sftpPromise;
+    s.sftpPromise = new Promise((resolve, reject) => {
       s.client.sftp((err, channel) => {
+        s.sftpPromise = null;
         if (err) return reject(err);
         s.sftp = channel;
         channel.on('close', () => { if (s.sftp === channel) s.sftp = null; });
         resolve(channel);
       });
     });
+    return s.sftpPromise;
   }
 
   async sftpList(id, remotePath) {
@@ -405,7 +458,7 @@ class SshManager {
         const isDir = (entry.attrs.mode & 0o170000) === 0o040000;
         const isLink = (entry.attrs.mode & 0o170000) === 0o120000;
         if (isLink) continue;
-        const safeName = entry.filename.replace(/[\\/]/g, '_');
+        const safeName = sanitizeDownloadName(entry.filename);
         const childRel = rel ? path.join(rel,safeName) : safeName;
         const remotePath = path.posix.join(remote,entry.filename);
         if (isDir) { dirs.push(childRel); await walk(remotePath,childRel); }
@@ -429,17 +482,32 @@ class SshManager {
     const attrs = await new Promise((resolve, reject) => channel.stat(remotePath, (err, value) => err ? reject(err) : resolve(value)));
     if (attrs.size > maxBytes) throw new Error('1MBを超えるファイルは内蔵エディターで開けません。');
     const data = await new Promise((resolve, reject) => channel.readFile(remotePath, (err, value) => err ? reject(err) : resolve(value)));
-    if (data.includes(0)) throw new Error('バイナリファイルは内蔵エディターで開けません。');
-    return data.toString('utf8');
+    // A hostile server can under-report its size in stat, so re-check the
+    // actual bytes received before holding them in memory / the editor.
+    const buffer = Buffer.isBuffer(data) ? data : Buffer.from(data || '');
+    if (buffer.length > maxBytes) throw new Error('1MBを超えるファイルは内蔵エディターで開けません。');
+    if (buffer.includes(0)) throw new Error('バイナリファイルは内蔵エディターで開けません。');
+    return buffer.toString('utf8');
   }
 
   async sftpWriteText(id, remotePath, content) {
     const channel = await this.getSftp(id);
     const original = await this.sftpStat(id, remotePath);
     const dir=path.posix.dirname(remotePath),base=path.posix.basename(remotePath);
-    const temp=path.posix.join(dir,`.${base}.ssh-nexus-${Date.now()}-${Math.random().toString(36).slice(2,6)}.tmp`);
+    // Create the temp file exclusively (flag 'wx', i.e. SSH_FXF_EXCL) so a
+    // symlink pre-planted at the temp path is never followed, and use a
+    // crypto-random suffix instead of the old predictable Date.now()+4-char
+    // name. On collision, retry with a fresh suffix up to 3 times.
+    let temp=null,lastWriteErr=null;
+    for(let attempt=0;attempt<3&&!temp;attempt++){
+      const candidate=path.posix.join(dir,`.${base}.ssh-nexus-${crypto.randomBytes(8).toString('hex')}.tmp`);
+      try{
+        await new Promise((resolve,reject)=>channel.writeFile(candidate,content,{encoding:'utf8',mode:original.mode&0o7777,flag:'wx'},err=>err?reject(err):resolve()));
+        temp=candidate;
+      }catch(e){lastWriteErr=e;}
+    }
+    if(!temp)throw new Error('安全な一時ファイル置換に失敗しました。元のファイルは保持されています: '+(lastWriteErr?lastWriteErr.message:'一時ファイルを作成できませんでした。'));
     try {
-      await new Promise((resolve,reject)=>channel.writeFile(temp,content,{encoding:'utf8',mode:original.mode&0o7777},err=>err?reject(err):resolve()));
       if(typeof channel.ext_openssh_rename==='function'){
         await new Promise((resolve,reject)=>channel.ext_openssh_rename(temp,remotePath,err=>err?reject(err):resolve()));
       }else{
@@ -491,7 +559,7 @@ class SshManager {
   async startTunnel(id, config) {
     const s = this._requireConnected(id);
     const tunnelId = 'tun_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-    const localHost = config.localHost || '127.0.0.1';
+    const localHost = resolveBindHost(config.localHost, config);
     const localPort = Number(config.localPort) || 0;
     const remoteHost = config.remoteHost || '127.0.0.1';
     const remotePort = Number(config.remotePort);
@@ -520,7 +588,7 @@ class SshManager {
   async startRemoteTunnel(id, config = {}) {
     const s = this._requireConnected(id);
     const tunnelId = 'rtun_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-    const bindHost = config.bindHost || '127.0.0.1';
+    const bindHost = resolveBindHost(config.bindHost, config);
     const bindPort = Number(config.bindPort) || 0;
     const targetHost = config.targetHost || '127.0.0.1';
     const targetPort = Number(config.targetPort);
@@ -551,7 +619,7 @@ class SshManager {
   async startSocksProxy(id, config = {}) {
     const s = this._requireConnected(id);
     const tunnelId = 'socks_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-    const localHost = config.localHost || '127.0.0.1';
+    const localHost = resolveBindHost(config.localHost, config);
     const localPort = Number(config.localPort) || 0;
     const server = net.createServer(socket => {
       let buffer = Buffer.alloc(0), stage = 0, finished = false;

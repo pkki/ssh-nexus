@@ -5,3 +5,23 @@ build/
 coverage/
 *.log
 .DS_Store
+
+# Secrets and local credential data (never publish)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.ppk
+*.ssnbak
+vault*.json
+known-hosts.json
+id_rsa*
+id_ed25519*
+id_ecdsa*
+id_dsa*
+
+# Release artifacts (distributed via GitHub Releases, not committed)
+SSH-Nexus-Source-*.zip
+SSH-Nexus-GitHub-Publish-*.zip
+SSH-Nexus-Setup-*.exe

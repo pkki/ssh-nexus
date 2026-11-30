@@ -62,7 +62,6 @@ contextBridge.exposeInMainWorld('api', {
     update: (id, patch) => ipcRenderer.invoke('vault:update', id, patch),
     remove: (id) => ipcRenderer.invoke('vault:remove', id),
     changePin: (oldPin, newPin) => ipcRenderer.invoke('vault:changePin', oldPin, newPin),
-    export: () => ipcRenderer.invoke('vault:export'),
     backup: () => ipcRenderer.invoke('vault:backup'),
     restore: () => ipcRenderer.invoke('vault:restore')
   },

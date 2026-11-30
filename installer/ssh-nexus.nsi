@@ -1,10 +1,10 @@
 Unicode True
 
 !ifndef APP_VERSION
-  !define APP_VERSION "2.22.0"
+  !define APP_VERSION "2.45.0"
 !endif
 !ifndef APP_FILE_VERSION
-  !define APP_FILE_VERSION "2.22.0.0"
+  !define APP_FILE_VERSION "2.45.0.0"
 !endif
 !ifndef PROJECT_DIR
   !define PROJECT_DIR ".."
@@ -145,7 +145,36 @@ Section "Uninstall"
   DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\App Paths\SSH Nexus.exe"
   DeleteRegKey HKCU "Software\Classes\sshnexus"
   DeleteRegKey HKCU "Software\SSH Nexus"
+  ; Recursively remove the install directory only when it really is this
+  ; app's folder, i.e. the main executable is present. $INSTDIR comes from
+  ; the registry / the folder the user picked at install time, so if the
+  ; executable is missing the folder may be a pre-existing user folder and
+  ; only the artifacts this installer is known to place there are removed
+  ; individually, leaving any unrelated files untouched.
+  IfFileExists "$INSTDIR\SSH Nexus.exe" 0 instdir_not_app
   RMDir /r "$INSTDIR"
+  Goto instdir_done
+instdir_not_app:
+  Delete "$INSTDIR\Uninstall SSH Nexus.exe"
+  Delete "$INSTDIR\chrome_100_percent.pak"
+  Delete "$INSTDIR\chrome_200_percent.pak"
+  Delete "$INSTDIR\d3dcompiler_47.dll"
+  Delete "$INSTDIR\ffmpeg.dll"
+  Delete "$INSTDIR\icudtl.dat"
+  Delete "$INSTDIR\libEGL.dll"
+  Delete "$INSTDIR\libGLESv2.dll"
+  Delete "$INSTDIR\LICENSE.electron.txt"
+  Delete "$INSTDIR\LICENSES.chromium.html"
+  Delete "$INSTDIR\resources.pak"
+  Delete "$INSTDIR\snapshot_blob.bin"
+  Delete "$INSTDIR\v8_context_snapshot.bin"
+  Delete "$INSTDIR\vk_swiftshader.dll"
+  Delete "$INSTDIR\vk_swiftshader_icd.json"
+  Delete "$INSTDIR\vulkan-1.dll"
+  RMDir /r "$INSTDIR\locales"
+  RMDir /r "$INSTDIR\resources"
+  RMDir "$INSTDIR"
+instdir_done:
   ; Credential vault, recordings and settings under the user profile are
   ; intentionally retained so uninstalling or upgrading never destroys data.
 SectionEnd

@@ -18,6 +18,50 @@ function Find-CommandPath([string]$Name, [string[]]$Fallbacks) {
   return $null
 }
 
+function Assert-NoDangerousUntrackedFiles {
+  # `git add .` sweeps every untracked, non-ignored file into a PUBLIC
+  # repository. Stop before that happens when an untracked file looks like
+  # it was never meant to be published: credential-like names, backups,
+  # archives, extensionless files, or data files other than the few JSON /
+  # text files that are a known part of this project.
+  $knownDataFiles = @(
+    'package.json',
+    'package-lock.json',
+    'github-release.json',
+    'renderer/i18n-data.json',
+    'website/robots.txt'
+  )
+  $status = & git status --porcelain --untracked-files=all
+  if ($LASTEXITCODE -ne 0) { throw 'git status の取得に失敗しました。' }
+  $dangerous = @()
+  foreach ($line in $status) {
+    if ($line.Length -lt 4 -or $line.Substring(0, 2) -ne '??') { continue }
+    $path = $line.Substring(3).Trim()
+    if ($path.StartsWith('"') -and $path.EndsWith('"')) { $path = $path.Substring(1, $path.Length - 2) }
+    $path = $path -replace '\\', '/'
+    $name = Split-Path $path -Leaf
+    $extension = [IO.Path]::GetExtension($name).ToLowerInvariant()
+    # This project's own release artifacts sit next to the sources with
+    # predictable names (source archives, publish packages, installers,
+    # checksum files). They are also covered by .gitignore; never flag
+    # them as dangerous.
+    if ($name -match '(?i)^SSH-Nexus-(Source|GitHub-Publish)-.+\.zip$') { continue }
+    if ($name -match '(?i)^SSH-Nexus-Setup-.+\.exe$') { continue }
+    if ($extension -eq '.sha256') { continue }
+    $reason = $null
+    if ($name -match '(?i)token|secret|credential|password') { $reason = '認証情報を含みそうな名前' }
+    elseif ($extension -in @('.bak', '.zip')) { $reason = 'バックアップ/アーカイブ形式' }
+    elseif ($extension -eq '') { $reason = '拡張子なしファイル' }
+    elseif (($extension -in @('.json', '.txt')) -and ($knownDataFiles -notcontains $path)) { $reason = '想定外のデータファイル' }
+    if ($reason) { $dangerous += "$path ($reason)" }
+  }
+  if ($dangerous.Count -gt 0) {
+    Write-Host '未追跡ファイルに、公開すべきでない可能性のあるものがあります:' -ForegroundColor Red
+    $dangerous | ForEach-Object { Write-Host "  $_" -ForegroundColor Red }
+    throw '危険な未追跡ファイルがあるため公開を中断しました。不要なファイルは削除し、必要なファイルは先に個別にコミットしてください。'
+  }
+}
+
 function Test-NativeCommand([string]$Executable, [string[]]$Arguments) {
   # Windows PowerShell converts native stderr into ErrorRecord objects. With
   # ErrorActionPreference=Stop, expected probe failures (for example, a repo
@@ -81,6 +125,7 @@ if ($needsNode) {
 $repo = Read-Host "リポジトリ名（Enterで ssh-nexus）"
 if ([string]::IsNullOrWhiteSpace($repo)) { $repo = 'ssh-nexus' }
 if ($repo -notmatch '^[A-Za-z0-9_.-]+$') { throw 'リポジトリ名に使用できない文字があります。' }
+if ($repo -eq '.' -or $repo -eq '..') { throw 'リポジトリ名に使用できない名前です。' }
 $visibility = Read-Host '公開リポジトリにします。続けるには PUBLIC と入力'
 if ($visibility -ne 'PUBLIC') { throw '公開をキャンセルしました。' }
 
@@ -145,6 +190,7 @@ if ($repositoryExists) {
   }
 }
 
+Assert-NoDangerousUntrackedFiles
 git add .
 git diff --cached --quiet
 if ($LASTEXITCODE -ne 0) { git commit -m "Release SSH Nexus $version" }
