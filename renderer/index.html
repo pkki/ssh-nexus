@@ -188,6 +188,31 @@
   .monitor-chart-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0; }
   .monitor-chart { background:#181818;border:1px solid #3b3b3b;border-radius:5px;padding:7px; }
   .monitor-chart label { color:#aaa;font-size:10px; }.monitor-chart svg { width:100%;height:62px;display:block;margin-top:4px; }
+  .monitor-perf { display:grid; grid-template-columns:215px minmax(0,1fr); gap:10px; margin:10px 0; }
+  .monitor-rail { display:flex; flex-direction:column; gap:6px; }
+  .monitor-rail-item { width:100%; text-align:left; background:#181818; border:1px solid #3b3b3b; border-radius:6px; padding:7px 9px; cursor:pointer; color:#ddd; }
+  .monitor-rail-item:hover { background:#202020; }
+  .monitor-rail-item.active { border-color:#4fc1ff; background:#1d2733; }
+  .monitor-rail-head { display:flex; justify-content:space-between; align-items:baseline; font-size:12px; margin-bottom:4px; }
+  .monitor-rail-value { color:#9cdcfe; font-weight:600; }
+  .monitor-rail-item svg { width:100%; height:30px; display:block; }
+  .monitor-detail { background:#181818; border:1px solid #3b3b3b; border-radius:6px; padding:12px; min-width:0; }
+  .monitor-detail-head { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+  .monitor-detail-head h4 { margin:0; font-size:15px; color:#fff; }
+  .monitor-big-value { font-size:26px; font-weight:600; }
+  .monitor-detail-sub { color:#999; font-size:12px; }
+  .monitor-big-chart { width:100%; height:150px; display:block; margin:8px 0; background:#111; border:1px solid #2b2b2b; }
+  .monitor-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px 14px; }
+  .monitor-stat label { display:block; color:#999; font-size:11px; }
+  .monitor-stat span { font-size:13px; word-break:break-all; }
+  .monitor-rail-sub { color:#999; font-size:11px; margin:-2px 0 4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-height:14px; }
+  .monitor-graph-label { display:flex; justify-content:space-between; color:#999; font-size:11px; margin:8px 0 2px; }
+  .monitor-detail-model { margin-left:auto; color:#bbb; font-size:13px; text-align:right; word-break:break-all; }
+  .monitor-stat-blocks { display:grid; grid-template-columns:1fr 1fr; gap:4px 28px; margin-top:6px; }
+  .monitor-compose { display:flex; height:14px; background:#222; border:1px solid #333; margin:4px 0; overflow:hidden; }
+  .monitor-compose span { display:block; height:100%; }
+  .monitor-legend { display:flex; gap:16px; flex-wrap:wrap; color:#bbb; font-size:11px; margin:2px 0 6px; }
+  .monitor-legend i { display:inline-block; width:9px; height:9px; margin-right:5px; border-radius:2px; }
   .monitor-section-head { display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px; }
   .monitor-section-head h4 { margin:0; }.monitor-section-head input { width:min(320px,48%);padding:6px 8px; }
   .monitor-table-wrap { overflow:auto;max-height:260px;border:1px solid #3a3a3a;background:#171717; }
@@ -302,7 +327,7 @@
   <div id="aiMessages" class="ai-messages"><div class="ai-empty"><strong>SSH Nexus AI</strong><span>質問を入力してください。AIが端末内容を必要とした場合は、文字を選択して確認後に送信できます。</span></div></div>
   <div id="aiContextBar" class="ai-context-bar"><button id="aiAttachSelection" class="secondary">選択した端末文字を確認して送信</button><span id="aiSelectionStatus">端末の選択範囲だけが対象です</span></div>
   <div class="ai-compose"><textarea id="aiInput" rows="3" placeholder="サーバー操作やエラーについて質問…"></textarea><button id="aiSend">送信</button></div>
-  <div class="ai-status-row"><div id="aiStatus" class="ai-status"></div><button id="aiCaptureStop" class="secondary" hidden>結果待機を終了</button></div>
+  <div class="ai-status-row"><div id="aiStatus" class="ai-status"></div><button id="aiAutoToggle" class="secondary">自動実行 OFF</button><button id="aiMuseHandoff" class="secondary">Museへ引き継ぎ</button><button id="aiCaptureStop" class="secondary" hidden>結果待機を終了</button></div>
 </aside>
 
 <div id="unlockScreen">

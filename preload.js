@@ -138,6 +138,9 @@ contextBridge.exposeInMainWorld('api', {
     verify: () => ipcRenderer.invoke('winhello:verify'),
     unlock: () => ipcRenderer.invoke('winhello:unlock')
   },
+  muse: {
+    handoff: (settings, path, content) => ipcRenderer.invoke('muse:handoff', settings, path, content),
+  },
   ai: {
     chat: (settings, messages, systemPrompt) => ipcRenderer.invoke('ai:chat', settings, messages, systemPrompt),
     chatStream: async (settings, messages, systemPrompt, onEvent) => {
